@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: event-portal, labels: { app: event-portal } }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: event-portal } }
+  template:
+    metadata:
+      labels: { app: event-portal }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "3000"
+    spec:
+      containers:
+        - name: backend
+          image: event-portal:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 3000 }]
+          envFrom: [{ configMapRef: { name: event-portal-config } }]

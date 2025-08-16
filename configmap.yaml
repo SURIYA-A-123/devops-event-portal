@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: event-portal-config }
+data:
+  USE_MONGO: "false"
+  MONGO_URI: "mongodb://mongo:27017"
+  MONGO_DB: "events"
